@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crash Twinsanity Archive | Chaos Never Dies</title>
+  <style>
+    :root {
+      --bg: #0d081a;
+      --accent: #ff6600;
+      --accent-yellow: #ffd200;
+      --accent-green: #00ff66;
+      --accent-blue: #00ccff;
+      --text: #e0d4ff;
+      --card-bg: rgba(255, 255, 255, 0.05);
+      --border: rgba(255, 102, 0, 0.25);
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(13,8,26,0.95);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+    nav a:hover { 
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section */
+    header {
+      height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.95)), 
+                  url('https://images.unsplash.com/photo-1616588589676-62b3bd4ff6d2') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 20px;
+    }
+    .hero-content h1 {
+      font-size: clamp(2.5rem, 8vw, 5.5rem);
+      color: var(--accent);
+      text-shadow: 0 0 30px rgba(255,102,0,0.8), 0 0 60px rgba(255,102,0,0.4);
+      letter-spacing: 2px;
+      animation: glow 3s ease-in-out infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 20px rgba(255,102,0,0.6); }
+      to { text-shadow: 0 0 40px rgba(255,102,0,1), 0 0 80px rgba(255,210,0,0.6); }
+    }
+    .hero-content p { 
+      font-size: clamp(1.1rem, 3vw, 1.8rem); 
+      margin-top: 15px;
+      color: #d1c4e9;
+    }
+
+    section { padding: 90px 6%; max-width: 1200px; margin: 0 auto; }
+    h2 {
+      color: var(--accent);
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .content {
+      background: rgba(255,255,255,0.04);
+      padding: clamp(20px, 5vw, 40px);
+      border-radius: 16px;
+      border: 1px solid rgba(255,102,0,0.25);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    /* Cards Grid */
+    .card-grid, .fan-stories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .card, .story-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      cursor: pointer;
+    }
+    .card:hover, .story-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 25px rgba(255, 102, 0, 0.2);
+    }
+    
+    .badge-container {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .bg-orange { background: var(--accent); color: #000; }
+    .bg-green { background: var(--accent-green); color: #000; }
+    .bg-blue { background: var(--accent-blue); color: #000; }
+    .bg-yellow { background: var(--accent-yellow); color: #000; }
+
+    /* Speedrun Custom Styling */
+    .timer-badge {
+      display: inline-block;
+      font-family: monospace;
+      font-size: 1.4rem;
+      color: var(--accent-green);
+      background: #000;
+      padding: 6px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--accent-green);
+      margin: 12px 0 0;
+    }
+    .route-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .route-step {
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 4px solid var(--accent);
+      padding: 15px 20px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+    .stat-card {
+      background: rgba(255, 102, 0, 0.08);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+    }
+    .stat-number {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--accent-yellow);
+    }
+
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 2px solid var(--accent);
+      margin-top: 25px;
+    }
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Remake Pitch Styling */
+    .pitch-banner {
+      background: linear-gradient(135deg, rgba(255,102,0,0.25) 0%, rgba(13,8,26,0.9) 100%);
+      border: 2px solid var(--accent);
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 35px;
+      text-align: center;
+    }
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+    .check-item {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 15px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Comparison Table */
+    .table-container {
+      overflow-x: auto;
+      margin-top: 30px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th, td {
+      padding: 16px;
+      border-bottom: 1px solid rgba(255, 102, 0, 0.2);
+    }
+    th {
+      background: rgba(255, 102, 0, 0.15);
+      color: var(--accent-yellow);
+      font-size: 1.05rem;
+    }
+    tr:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .interactive-box {
+      background: rgba(255, 102, 0, 0.08);
+      border: 2px dashed var(--accent);
+      padding: 30px;
+      border-radius: 16px;
+      text-align: center;
+      margin-top: 30px;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 12px 28px;
+      background: var(--accent);
+      color: #000;
+      font-weight: 800;
+      text-decoration: none;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.95rem;
+    }
+    .btn:hover {
+      background: var(--accent-yellow);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(255, 210, 0, 0.3);
+    }
+    .audio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+    #now-playing {
+      color: var(--accent-yellow);
+      font-weight: bold;
+      margin-top: 15px;
+      font-size: 1.1rem;
+    }
+
+    /* Floating Top Button */
+    #topBtn {
+      display: none;
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      z-index: 99;
+      font-size: 1.2rem;
+      border: none;
+      outline: none;
+      background: var(--accent);
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+      padding: 12px 18px;
+      border-radius: 50px;
+      box-shadow: 0 4px 15px rgba(255,102,0,0.5);
+      transition: all 0.2s ease;
+    }
+    #topBtn:hover {
+      background: var(--accent-yellow);
+      transform: scale(1.1);
+    }
+
+    /* Modal Overlay */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.85);
+      backdrop-filter: blur(5px);
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-content {
+      background: var(--bg);
+      border: 2px solid var(--accent);
+      border-radius: 16px;
+      padding: 30px;
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+      position: relative;
+    }
+    .close-modal {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      color: white;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 50px;
+      background: #0a0614;
+      color: #888;
+    }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <!-- Scroll To Top Button -->
+  <button onclick="scrollToTop()" id="topBtn" title="Go to top">▲</button>
+
+  <!-- Modal Popup -->
+  <div id="infoModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeModal()">&times;</span>
+      <h3 id="modalTitle" style="color: var(--accent); margin-bottom: 15px; font-size: 1.8rem;">Feature Title</h3>
+      <p id="modalBody" style="font-size: 1.1rem;">Feature Details...</p>
+      <button class="btn" style="margin-top: 20px;" onclick="closeModal()">Close Preview</button>
+    </div>
+  </div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#development">Development</a>
+    <a href="#levels">World Hubs</a>
+    <a href="#cutcontent">Cut Content</a>
+    <a href="#speedrunning">Speedrunning</a>
+    <a href="#fans">Fan Nostalgia</a>
+    <a href="#remake">Remake Pitch</a>
+    <a href="#fan-zone">Fan Zone</a>
+  </nav>
+
+  <header id="home">
+    <div class="hero-content">
+      <h1>CRASH TWINSANITY</h1>
+      <p>The chaotic cult classic that refuses to be forgotten</p>
+    </div>
+  </header>
+
+  <section id="development">
+    <h2>Development History</h2>
+    <div class="content">
+      <p style="font-size: 1.15rem; margin-bottom: 2rem;">
+        Crash Twinsanity started as an ambitious project under Traveller's Tales Oxford. Originally titled <strong>"Crash Evolution"</strong> and later <strong>"Crash Unlimited"</strong>, the game had big plans — but a very tight deadline from publisher Vivendi forced the team to cut massive amounts of content.
+      </p>
+      <p>The game was developed in a very short time frame (around 18 months).</p>
+    </div>
+  </section>
+
+  <section id="levels">
+    <h2>World Hubs & Level Breakdown</h2>
+    <div class="content">
+      <p style="margin-bottom: 1.5rem;">Click any hub card below to inspect level highlights:</p>
+      
+      <div class="card-grid">
+        <div class="card" onclick="openModal('N. Sanity Island', 'Home of Crash Bandicoot. Features Doc Amok, Humiliation, and the famous Rollerbrawl sequence through jungle tunnels!')">
+          <h3>N. Sanity Island</h3>
+          <p style="margin-top: 8px;">Crash's home turned chaotic battlefield. Features the iconic fight with Cortex and the debut of the Rollerbrawl mechanic.</p>
+          <div class="badge-container">
+            <span class="badge bg-orange">Humiliation</span>
+            <span class="badge bg-yellow">Rollerbrawl</span>
+          </div>
+        </div>
+
+        <div class="card" onclick="openModal('Iceberg Lab', 'Cortex\'s central snowy headquarters. Hub connecting to Slip Slide Icecapades and Uka Uka boss fight!')">
+          <h3>Iceberg Lab</h3>
+          <p style="margin-top: 8px;">Cortex's frozen fortress home. Serves as the central gateway to Uka Uka, the Academy, and the Psi-Tron device.</p>
+          <div class="badge-container">
+            <span class="badge bg-blue">Snowboard Slam</span>
+            <span class="badge bg-orange">Cortex Doc Amok</span>
+          </div>
+        </div>
+
+        <div class="card" onclick="openModal('Academy of Evil', 'Gothic academy governed by Madame Amberly. Introduces grappling arm traversal with playable Nina Cortex!')">
+          <h3>Academy of Evil</h3>
+          <p style="margin-top: 8px;">Madame Amberly's gothic boarding school. Introduces playable Nina Cortex with her grappling arm traversal.</p>
+          <div class="badge-container">
+            <span class="badge bg-green">Playable Nina</span>
+            <span class="badge bg-yellow">Classroom Chaos</span>
+          </div>
+        </div>
+
+        <div class="card" onclick="openModal('10th Dimension', 'Distorted mirror dimension ruled by Victor and Moritz. Features Evil Crash and the final mecha battle!')">
+          <h3>10th Dimension</h3>
+          <p style="margin-top: 8px;">A distorted alternate reality ruled by the Evil Twins, featuring Evil Coco, Ant-Agonizer, and the final clash.</p>
+          <div class="badge-container">
+            <span class="badge bg-orange">Evil Crash Escort</span>
+            <span class="badge bg-green">Final Boss</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cutcontent">
+    <h2>The Cut Content Vault</h2>
+    <div class="content">
+      <p style="margin-bottom: 2rem;">Due to the rushed deadline, almost half of the original vision was cut.</p>
+      <div class="card-grid">
+        <div class="card" onclick="openModal('Gone a Bit Coco', 'A cut surreal level set completely inside Coco\'s mind after Cortex zaps her with the Psychetron!')"><div class="badge bg-orange">Cut Level</div><h3>Gone a Bit Coco</h3><p>Psychedelic level inside Coco's mind.</p></div>
+        <div class="card" onclick="openModal('Bug Run', 'High speed cut level where Crash flees from giant mutated insects!')"><div class="badge bg-orange">Cut Level</div><h3>Bug Run</h3><p>High-speed bug chase sequence.</p></div>
+        <div class="card" onclick="openModal('Evil Coco & Good Cortex', 'Swapped personality concepts originally planned for the 10th Dimension sequence.')"><div class="badge bg-orange">Cut Characters</div><h3>Evil Coco & Good Cortex</h3><p>Role-reversed versions in the 10th Dimension.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Speedrunning Hub -->
+  <section id="speedrunning">
+    <h2>Speedrunning & Glitch Tech Hub</h2>
+    <div class="content">
+      <p style="font-size: 1.15rem; margin-bottom: 2rem;">
+        Because the Havok physics engine was rushed to ship, <em>Twinsanity</em> evolved into one of the most technical and chaotic platforming speedruns in gaming history.
+      </p>
+
+      <!-- Category Leaderboards -->
+      <h3 style="color: var(--accent); margin-bottom: 15px;">Main Speedrun Categories</h3>
+      <div class="card-grid">
+        <div class="card">
+          <div class="badge bg-orange">Any% Category</div>
+          <h3>Finish As Fast As Possible</h3>
+          <p>Exploit out-of-bounds clips and momentum cancels to reach the Evil Twins boss fight as fast as humanly possible.</p>
+          <div class="timer-badge">⏱️ 14m 12s</div>
+        </div>
+
+        <div class="card">
+          <div class="badge bg-yellow">100% Category</div>
+          <h3>All Gems & Crystals</h3>
+          <p>Collect every gem across all hubs while taking advantage of fast movement tech like slide-spin boosting.</p>
+          <div class="timer-badge">⏱️ 34m 45s</div>
+        </div>
+
+        <div class="card">
+          <div class="badge bg-blue">Glitchless / NMG</div>
+          <h3>Pure Platforming</h3>
+          <p>Complete the game without major out-of-bounds clips, focusing entirely on clean movement optimization.</p>
+          <div class="timer-badge">⏱️ 28m 10s</div>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 20px;">
+        <a href="https://www.speedrun.com/crash_twinsanity" target="_blank" class="btn" style="text-decoration: none;">🏆 View Live Speedrun.com Leaderboard</a>
+      </div>
+
+      <!-- Essential Movement & Glitches -->
+      <h3 style="color: var(--accent); margin: 40px 0 15px;">Famous Tricks & Glitches</h3>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Slide-Spin Boosting</h3>
+          <p>Chaining a slide into a spin at precise frame windows cancels friction, launching Crash across massive gaps to bypass platforming.</p>
+          <div class="badge-container">
+            <span class="badge bg-yellow">Movement</span>
+            <span class="badge bg-orange">Essential</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Out Of Bounds (OOB) Clipping</h3>
+          <p>Abusing level geometry seams allows runners to slip into the void, falling straight into end-of-level trigger hitboxes.</p>
+          <div class="badge-container">
+            <span class="badge bg-green">Major Skip</span>
+            <span class="badge bg-blue">Collision</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Cortex Slap Boosts</h3>
+          <p>Slapping Cortex near specific slopes or cutscene triggers breaks character physics, launching Crash upwards.</p>
+          <div class="badge-container">
+            <span class="badge bg-orange">Cortex Tech</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optimized Speedrun Route -->
+      <h3 style="color: var(--accent); margin: 40px 0 15px;">Standard Any% Route Sequence</h3>
+      <div class="route-steps">
+        <div class="route-step">
+          <strong style="color: var(--accent-yellow);">1. N. Sanity Island:</strong> Perform Slide-Spin boosts across the beach ➔ Clip out-of-bounds to skip Mecha-Bandicoot setup.
+        </div>
+        <div class="route-step">
+          <strong style="color: var(--accent-yellow);">2. Iceberg Lab:</strong> Skip Uka Uka cutscenes ➔ Fast-travel to Academy of Evil via Psi-Tron geometry clips.
+        </div>
+        <div class="route-step">
+          <strong style="color: var(--accent-yellow);">3. Academy of Evil:</strong> Execute Classroom Chaos skips ➔ Defeat Amberly with instant phase triggers.
+        </div>
+        <div class="route-step">
+          <strong style="color: var(--accent-yellow);">4. 10th Dimension:</strong> Perform Evil Crash escort skip ➔ Defeat Evil Twins and stop timer!
+        </div>
+      </div>
+
+      <!-- Fun Community Stats -->
+      <h3 style="color: var(--accent); margin: 40px 0 15px; text-align: center;">Community Statistics</h3>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-number">Sub 10m</div>
+          <p style="font-size: 0.9rem; color: #a093c4;">Fastest In-Game Segment Times</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">200+</div>
+          <p style="font-size: 0.9rem; color: #a093c4;">Active Speedrun Submissions</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">Slide-Spin</div>
+          <p style="font-size: 0.9rem; color: #a093c4;">#1 Essential Tech</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">10th Dim.</div>
+          <p style="font-size: 0.9rem; color: #a093c4;">Hardest Run Section</p>
+        </div>
+      </div>
+
+      <!-- Featured Video -->
+      <h3 style="color: var(--accent-yellow); margin-top: 40px; text-align: center;">Featured World Record Run</h3>
+      <div class="video-wrapper">
+        <iframe src="https://www.youtube.com/embed/videoseries?list=PL3aA5oY1Q3_eZ_x_1Q" title="Crash Twinsanity Speedrun Showcase" allowfullscreen></iframe>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="fans">
+    <h2>Fan Nostalgia Corner</h2>
+    <div class="content">
+      <div class="fan-stories">
+        <div class="story-card"><p>"The funniest Crash game ever made."</p><strong>— Fans</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="remake">
+    <h2>The Remake Pitch</h2>
+    <div class="content">
+      
+      <!-- Core Banner -->
+      <div class="pitch-banner">
+        <h3 style="font-size: 2rem; color: var(--accent-yellow); margin-bottom: 10px;">Why Twinsanity Deserves a Full Remake</h3>
+        <p style="font-size: 1.1rem; max-width: 900px; margin: 0 auto;">
+          The 2004 release was a hilarious, revolutionary platformer crippled by an 18-month deadline. Over <strong>50% of the game was cut</strong>. Modern consoles and game engines can finally deliver the complete, uncompromised Vision of Traveller's Tales Oxford.
+        </p>
+      </div>
+
+      <!-- Feature Pillars -->
+      <h3 style="color: var(--accent); margin: 30px 0 15px; text-align: center;">Key Pillars of the Remake</h3>
+      <div class="card-grid">
+        <div class="card">
+          <div class="badge bg-orange">Restored Content</div>
+          <h3>The Cut Content Vault</h3>
+          <p>Rebuild iconic lost levels like <em>Gone a Bit Coco</em> and <em>Bug Run</em>, reinstate Evil Coco, and expand the 10th Dimension hub.</p>
+        </div>
+
+        <div class="card">
+          <div class="badge bg-yellow">Modern Graphics</div>
+          <h3>4K / 60FPS Visuals</h3>
+          <p>Re-imagine N. Sanity Island and Academy of Evil in full Unreal Engine 5 quality while keeping the classic Looney-Tunes art style.</p>
+        </div>
+
+        <div class="card">
+          <div class="badge bg-blue">Audio Upgrades</div>
+          <h3>Remastered Spiralmouth</h3>
+          <p>Remaster the original acapella tracks in spatial audio, plus offer a toggle switch between 2004 Classic and 2026 Remastered audio.</p>
+        </div>
+
+        <div class="card">
+          <div class="badge bg-green">Quality of Life</div>
+          <h3>Controls & Speedrun Mode</h3>
+          <p>Refine physics to prevent accidental soft-locks, add an optional In-Game Speedrun Timer, Photo Mode, and online Leaderboards.</p>
+        </div>
+      </div>
+
+      <!-- What Fans Want Checklist -->
+      <h3 style="color: var(--accent); margin: 40px 0 15px; text-align: center;">What Fans Want Most</h3>
+      <div class="checklist-grid">
+        <label class="check-item"><input type="checkbox" checked> Restore all cut levels & bosses</label>
+        <label class="check-item"><input type="checkbox" checked> Keep original slapstick comedy</label>
+        <label class="check-item"><input type="checkbox" checked> Retain Spiralmouth acapella music</label>
+        <label class="check-item"><input type="checkbox" checked> Fix game-breaking collision bugs</label>
+        <label class="check-item"><input type="checkbox" checked> Keep Cortex as Crash's partner</label>
+        <label class="check-item"><input type="checkbox" checked> Add a built-in Speedrun Mode</label>
+      </div>
+
+      <!-- 2004 vs Remake Comparison Table -->
+      <h3 style="color: var(--accent); margin: 40px 0 15px; text-align: center;">2004 Original vs. Remake Vision</h3>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>2004 Original</th>
+              <th>Remake Vision</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Level Content</strong></td>
+              <td>Cut down to 50% due to deadlines</td>
+              <td>100% complete vision restored</td>
+            </tr>
+            <tr>
+              <td><strong>Resolution & FPS</strong></td>
+              <td>480i / 30 FPS (PS2 & Xbox)</td>
+              <td>4K / 60 FPS (Modern Platforms)</td>
+            </tr>
+            <tr>
+              <td><strong>Audio</strong></td>
+              <td>Compressed CD audio</td>
+              <td>HD Remastered + Original Switch</td>
+            </tr>
+            <tr>
+              <td><strong>Community Features</strong></td>
+              <td>None</td>
+              <td>Leaderboards, Speedrun Timer & Photo Mode</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="fan-zone">
+    <h2>Interactive Fan Zone</h2>
+    <div class="content">
+      <!-- Quote Generator -->
+      <div class="interactive-box">
+        <h3 style="color: var(--accent); margin-bottom: 10px;">Cortex Quote Generator</h3>
+        <p id="quote-display" style="font-size: 1.25rem; font-style: italic; color: var(--accent-yellow); min-height: 60px; display: flex; align-items: center; justify-content: center;">
+          "I've ruined the lives of thousands! I've burned down villages! I've stolen candy from babies!"
+        </p>
+        <p id="quote-author" style="font-weight: bold; color: #a093c4;">— Dr. Neo Cortex</p>
+        <button class="btn" onclick="nextQuote()">Get Random Quote</button>
+      </div>
+
+      <!-- Spiralmouth Soundboard Jukebox -->
+      <div class="interactive-box" style="margin-top: 40px;">
+        <h3 style="color: var(--accent); margin-bottom: 10px;">Spiralmouth Acapella Jukebox</h3>
+        <p style="color: #a093c4; font-size: 0.95rem;">Select a legendary acapella track by Spiralmouth to preview:</p>
+        
+        <div class="audio-controls">
+          <button class="btn" onclick="playTrack('N. Sanity Island', 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3')">🎵 N. Sanity Island</button>
+          <button class="btn" onclick="playTrack('Doc Amok', 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3')">🎵 Doc Amok</button>
+          <button class="btn" onclick="playTrack('Classroom Chaos', 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3')">🎵 Classroom Chaos</button>
+          <button class="btn" style="background: #ff3333; color: white;" onclick="stopTrack()">⏹ Stop</button>
+        </div>
+
+        <div id="now-playing">Currently Stopped</div>
+        <audio id="audio-player"></audio>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Fan-made Archive • Built as a first coding project • 2026</p>
+  </footer>
+
+  <script>
+    // Floating Top Button Scroll Logic
+    const topBtn = document.getElementById("topBtn");
+    window.onscroll = function() {
+      if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+        topBtn.style.display = "block";
+      } else {
+        topBtn.style.display = "none";
+      }
+    };
+
+    function scrollToTop() {
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+
+    // Modal Lightbox Logic
+    function openModal(title, text) {
+      document.getElementById('modalTitle').innerText = title;
+      document.getElementById('modalBody').innerText = text;
+      document.getElementById('infoModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('infoModal').style.display = 'none';
+    }
+
+    // Cortex Quote Generator Logic
+    const quotes = [
+      { text: "I've ruined the lives of thousands! I've burned down villages! I've stolen candy from babies!", author: "Dr. Neo Cortex" },
+      { text: "Fish? I'm a scientist, not a fishmonger!", author: "Dr. Neo Cortex" },
+      { text: "I'm back, and I've brought a friend!", author: "Dr. Neo Cortex" },
+      { text: "Yee-haw!", author: "Crash Bandicoot" },
+      { text: "Careful, Crash! He's armed with a lethal ray gun and a severe case of madness!", author: "Aku Aku" },
+      { text: "Your brain will make a fine snack!", author: "Victor (Evil Twins)" }
+    ];
+
+    function nextQuote() {
+      const randomIndex = Math.floor(Math.random() * quotes.length);
+      document.getElementById('quote-display').innerText = `"${quotes[randomIndex].text}"`;
+      document.getElementById('quote-author').innerText = `— ${quotes[randomIndex].author}`;
+    }
+
+    // Audio Jukebox Logic
+    const player = document.getElementById('audio-player');
+    const nowPlayingText = document.getElementById('now-playing');
+
+    function playTrack(name, url) {
+      player.src = url;
+      player.play();
+      nowPlayingText.innerText = `▶ Now Playing: ${name}`;
+    }
+
+    function stopTrack() {
+      player.pause();
+      player.currentTime = 0;
+      nowPlayingText.innerText = 'Currently Stopped';
+    }
+  </script>
+</body>
+</html>
